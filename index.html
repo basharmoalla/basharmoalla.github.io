@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bashar Moalla – Robotics and Intelligent Systems Engineer</title>
+<meta name="description" content="Portfolio of Bashar Moalla, Robotics and Intelligent Systems Engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f8; --ink:#14212b; --muted:#566673; --line:#d3dde3; --accent:#0a7c8c; --card:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0e1a21; --ink:#e6eef2; --muted:#93a6b2; --line:#24363f; --accent:#4cc3d3; --card:#13232c;}
+}
+:root[data-theme="dark"]{--bg:#0e1a21; --ink:#e6eef2; --muted:#93a6b2; --line:#24363f; --accent:#4cc3d3; --card:#13232c;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header.top b{font-weight:800}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:48px 0 40px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0 0 6px;color:var(--muted)}
+.hero .role{color:var(--ink);font-size:1.15rem;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:8px;font-weight:500;font-size:.9rem}
+.links a:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
+.links a:hover{text-decoration:none;border-color:var(--accent)}
+svg.arm{width:100%;height:auto;display:block}
+.arm .link{stroke:var(--ink);stroke-width:10;stroke-linecap:round;fill:none}
+.arm .joint{fill:var(--bg);stroke:var(--accent);stroke-width:4}
+.arm .base{fill:var(--line)}
+.arm .tip{fill:var(--accent)}
+section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font-size:1.1rem;margin:0 0 16px;font-weight:800}
+.item{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
+.item h3{margin:0;font-size:1rem}
+.item p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.item time{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:.88rem}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.proj h3{margin:0 0 6px;font-size:1rem}
+.proj p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:680px){.hero{grid-template-columns:1fr}.item{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>BM</b>
+    <button id="theme" type="button" aria-label="Toggle dark mode">Theme</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Bashar Moalla</h1>
+        <p class="role">Robotics and Intelligent Systems Engineer</p>
+        <p>Tartus Governorate, Syria</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/bashar-ahmad-moalla/">LinkedIn</a>
+          <a href="https://github.com/basharmoalla">GitHub</a>
+          <a href="mailto:bashar.ahmad.moalla@gmail.com">Email</a>
+        </div>
+      </div>
+      <svg class="arm" id="arm" viewBox="0 0 300 240" role="img" aria-label="Robot arm that follows your cursor">
+        <rect class="base" x="110" y="200" width="80" height="16" rx="6"/>
+        <path id="l1" class="link" d="M150 200 L150 120"/>
+        <path id="l2" class="link" d="M150 120 L150 40"/>
+        <circle class="joint" cx="150" cy="200" r="9"/>
+        <circle id="j1" class="joint" cx="150" cy="120" r="9"/>
+        <circle id="tip" class="tip" cx="150" cy="40" r="7"/>
+      </svg>
+    </div>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I integrate deep learning into mobile robots, with project work in autonomous navigation, SLAM, perception, control and learning-based decision-making, in simulation and on real robots. I am now studying for an MSc in Computer Science for Autonomous Systems, aiming to contribute to research in autonomous robots.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="item"><div><h3>Teaching Assistant, Manara University</h3><p>Ran practical sessions for 50+ undergraduates in Robot Control, Numerical Analysis, Electronics Principles and Computer Skills, and helped students debug hardware and software.</p></div><time>Nov 2025 – Aug 2026</time></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item"><div><h3>MSc, Computer Science for Autonomous Systems, Eötvös Loránd University</h3></div><time>Sep 2026 – Present</time></div>
+      <div class="item"><div><h3>BEng, Robotics and Intelligent Systems Engineering, Manara University</h3><p>GPA 3.50/4.00 (90%), ranked 3rd in the department.</p></div><time>2020 – 2025</time></div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards</h2>
+      <div class="item"><div><h3>Bronze Medal, National Robotics Championship (WRO)</h3><p>Coached a three-student team in the Future Engineers Challenge.</p></div><time>Jul 2022</time></div>
+      <div class="item"><div><h3>Silver Medal (3rd), Syrian Private Universities Programming Contest</h3><p>Solved seven problems as part of a team of three.</p></div><time>Jun 2022</time></div>
+      <div class="item"><div><h3>Honorable Mention, International Mathematical Modeling Challenge</h3><p>Built a store layout optimization model to minimize product damage during flash sales.</p></div><time>May 2020</time></div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="tags">
+        <li>ROS</li><li>Gazebo</li><li>PyTorch</li><li>SLAM</li><li>Autonomous navigation</li><li>Deep learning</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="proj"><h3>Active SLAM for Autonomous Indoor Exploration using Deep Reinforcement Learning</h3><p>Rainbow-DQN agent with RTAB-Map for autonomous indoor exploration. Reached 70% coverage in 23 of 25 trials. ROS, PyTorch, Gazebo.</p><a href="https://github.com/RAI-Techno/drl_autonomous_exploration">View on GitHub</a></div>
+        <div class="proj"><h3>Intelligent Data-Driven Control and System Identification of a Differential Drive Mobile Robot</h3><p>Neural system identification (R² 0.9936) and model reference controller (R² 0.9944) from 336k real samples. PyTorch.</p><a href="https://github.com/RAI-Techno/ddmr_control">View on GitHub</a></div>
+        <div class="proj"><h3>LilyBot — Autonomous Differential-Drive Mobile Robot</h3><p>Differential-drive indoor robot designed in SOLIDWORKS, with a URDF/XACRO digital twin validated with the ROS navigation stack in Gazebo.</p><a href="https://github.com/RAI-Techno/lilybot">View on GitHub</a></div>
+        <div class="proj"><h3>Simulation and Analysis of Autonomous Indoor Mobile Robot Navigation</h3><p>Compared GMapping vs. Karto SLAM and DWA vs. TEB planners on accuracy, efficiency and path quality. ROS, Gazebo.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Bashar Moalla</footer>
+</div>
+
+<script>
+// Footer year and theme toggle
+document.getElementById('yr').textContent = new Date().getFullYear();
+var root = document.documentElement, btn = document.getElementById('theme');
+btn.addEventListener('click', function () {
+  var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+
+// Two-link robot arm that reaches toward the cursor (inverse kinematics)
+(function () {
+  var svg = document.getElementById('arm');
+  var A = 80, B = 80, bx = 150, by = 200;
+  var l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+  var j1 = document.getElementById('j1'), tip = document.getElementById('tip');
+  function draw(tx, ty) {
+    var dx = tx - bx, dy = ty - by, d = Math.min(Math.hypot(dx, dy), A + B - 0.01);
+    d = Math.max(d, Math.abs(A - B) + 0.01);
+    var base = Math.atan2(dy, dx);
+    var a = Math.acos((A * A + d * d - B * B) / (2 * A * d));
+    var ang = base - a;
+    var jx = bx + A * Math.cos(ang), jy = by + A * Math.sin(ang);
+    var ex = bx + d * Math.cos(base), ey = by + d * Math.sin(base);
+    l1.setAttribute('d', 'M' + bx + ' ' + by + ' L' + jx + ' ' + jy);
+    l2.setAttribute('d', 'M' + jx + ' ' + jy + ' L' + ex + ' ' + ey);
+    j1.setAttribute('cx', jx); j1.setAttribute('cy', jy);
+    tip.setAttribute('cx', ex); tip.setAttribute('cy', ey);
+  }
+  draw(150, 40);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.addEventListener('pointermove', function (e) {
+    var r = svg.getBoundingClientRect(), s = 300 / r.width;
+    draw((e.clientX - r.left) * s, (e.clientY - r.top) * s);
+  });
+})();
+</script>
+</body>
+</html>
